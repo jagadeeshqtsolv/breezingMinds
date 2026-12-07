@@ -704,6 +704,11 @@ async function ensureLoggedIn(options) {
           results.push({ role, ok: true, reused: true, sites: sites.map((s) => ({ url: s.url, ok: true, how: "session" })) });
           continue;
         }
+        if (opts.checkOnly) {
+          log("The saved session for " + name + " needs a new sign-in.");
+          results.push({ role, ok: false, needsLogin: true });
+          continue;
+        }
         const creds = credentialsFor(env, role);
         if (!creds) throw new LoginError("No login is saved for " + name + " in environment \"" + env + "\".");
         log("Logging in as " + name + "…");
@@ -765,6 +770,48 @@ async function ensureLoggedIn(options) {
     await browser.close().catch(() => undefined);
   }
   return results;
+}
+
+/**
+ * Signs a role in on a page that's already open (the AutonixQ Recorder's own window) on every site
+ * of the environment, and saves the session like ensureLoggedIn does. The page stays signed in.
+ */
+async function loginInPage(page, role, options) {
+  const opts = options || {};
+  const config = loadConfig();
+  const env = opts.env || envName();
+  const envConfig = (config.environments || {})[env];
+  const key = slugify(roleKey(role || config.defaultRole || ""));
+  const name = roleName(key);
+  if (!envConfig || !Array.isArray(envConfig.roles) || !envConfig.roles.includes(key)) {
+    throw new LoginError("No login is set up for " + name + " in environment \"" + env + "\".");
+  }
+  const envJson = readJson(path.join(ROOT, "environments", env + ".json")) || {};
+  const baseURL = String(envJson.baseURL || "");
+  if (!baseURL) throw new LoginError("environments/" + env + ".json has no baseURL, so the login can't start.");
+  const creds = credentialsFor(env, key);
+  if (!creds) throw new LoginError("No login is saved for " + name + " in environment \"" + env + "\".");
+  const sites = sitesFor(envConfig, baseURL);
+  await page.context().addInitScript(hidePasskeys);
+  await page.evaluate(hidePasskeys).catch(() => undefined);
+  log("Logging in as " + name + "…");
+  for (let i = 0; i < sites.length; i++) {
+    const site = sites[i];
+    if (sites.length > 1) log("Site " + (i + 1) + " of " + sites.length + ": " + hostOf(site.url));
+    await performLogin(page, {
+      startUrl: site.startUrl,
+      baseURL: site.url,
+      username: creds.username,
+      password: creds.password,
+      totpSecret: creds.totpSecret,
+      timeoutMs: opts.timeoutMs,
+    });
+  }
+  fs.mkdirSync(AUTH_DIR, { recursive: true });
+  await page.context().storageState({ path: loginState(key) });
+  fs.rmSync(errorFile(key), { force: true });
+  log("Logged in as " + name + ".");
+  return { role: key, file: loginState(key) };
 }
 
 // ── Helpers for tests ─────────────────────────────────────────────────────────
@@ -831,6 +878,7 @@ async function pageAs(browser, role, contextOptions) {
 
 module.exports = {
   ensureLoggedIn,
+  loginInPage,
   useLogin,
   useNoLogin,
   pageAs,
@@ -839,14 +887,15 @@ module.exports = {
 };
 
 // CLI used by AutonixQ's "Test login" button and the AutonixQ Recorder:
-//   node support/autonix-login.js --role admin --force [--headed]
-// --headed (or AUTONIX_LOGIN_HEADED=1) shows the browser while it signs in.
+//   node support/autonix-login.js --role admin --force [--headed] [--check-only]
+// --headed (or AUTONIX_LOGIN_HEADED=1) shows the browser while it signs in. --check-only only
+// checks the saved session (its result says needsLogin instead of signing in).
 if (require.main === module) {
   const args = process.argv.slice(2);
   const roleIdx = args.indexOf("--role");
   const role = roleIdx >= 0 ? args[roleIdx + 1] : undefined;
   const headed = args.includes("--headed") || process.env.AUTONIX_LOGIN_HEADED === "1";
-  ensureLoggedIn({ roles: role ? [role] : undefined, force: args.includes("--force"), throwOnAnyFailure: true, headless: !headed })
+  ensureLoggedIn({ roles: role ? [role] : undefined, force: args.includes("--force"), throwOnAnyFailure: true, headless: !headed, checkOnly: args.includes("--check-only") })
     .then((results) => {
       const sites = results[0] && results[0].sites ? results[0].sites : null;
       process.stdout.write("\nAUTONIX_LOGIN_RESULT " + JSON.stringify({ ok: true, results, sites }) + "\n");

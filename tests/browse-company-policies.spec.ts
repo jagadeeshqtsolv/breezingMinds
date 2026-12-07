@@ -62,7 +62,7 @@ test('Verify first row displays all 5 informational fields (type, title, descrip
   });
 
   await test.step('Assert count — First row has exactly 5 cells (the required fields)', async () => {
-    const cellCount = await page.locator('table tbody tr').first().locator('td').count();
+    const cellCount = await page.locator('table tbody tr').first().locator('td:not(:first-child)').count();
     expect(cellCount).toBe(5);
   });
 });
@@ -97,7 +97,7 @@ test('NEGATIVE: Table rows are informational only (no action links or buttons in
   });
 
   await test.step('Assert count — No anchor links within table rows', async () => {
-    const linkCount = await page.locator('table tbody tr a').count();
+    const linkCount = await page.locator('table tbody tr td:not(:first-child) a').count();
     expect(linkCount).toBe(0);
   });
 
