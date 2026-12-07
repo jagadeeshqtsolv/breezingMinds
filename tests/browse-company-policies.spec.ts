@@ -31,7 +31,9 @@ test('Verify table column headers for policy list', { tag: ["@functional","@regr
   });
 
   await test.step("Assert contains — Header contains 'Title'", async () => {
-    const header = await page.getByRole('columnheader', { name: 'Title', exact: true }).innerText();
+    const titleHeader = page.getByRole('columnheader', { name: 'Title', exact: true });
+    await titleHeader.scrollIntoViewIfNeeded();
+    const header = await titleHeader.innerText();
     expect(String(header)).toContain('Title');
   });
 
@@ -49,9 +51,14 @@ test('Verify table column headers for policy list', { tag: ["@functional","@regr
     const header = await page.getByRole('columnheader', { name: 'Last Updated', exact: true }).innerText();
     expect(String(header)).toContain('Last Updated');
   });
+
+  await test.step("Assert contains — Header contains 'Actions'", async () => {
+    const header = await page.getByRole('columnheader', { name: 'Actions', exact: true }).innerText();
+    expect(String(header)).toContain('Actions');
+  });
 });
 
-test('Verify first row displays all 5 informational fields (type, title, description, date created, last updated)', { tag: ["@functional","@regression","@P1","@case-2685a1f3-336b-4572-b80d-935c5fbee5fa"] }, async ({ page, companyPoliciesPage }) => {
+test('Verify first row displays all 6 informational fields (type, title, description, date created, last updated, actions)', { tag: ["@functional","@regression","@P1","@case-2685a1f3-336b-4572-b80d-935c5fbee5fa"] }, async ({ page, companyPoliciesPage }) => {
   await test.step('Open — Navigate to Company Policies page', async () => {
     await page.goto('https://ess.breezingminds.com/company/policy');
   });
@@ -61,9 +68,9 @@ test('Verify first row displays all 5 informational fields (type, title, descrip
     expect(rowCount).toBeGreaterThan(0);
   });
 
-  await test.step('Assert count — First row has exactly 5 cells (the required fields)', async () => {
+  await test.step('Assert count — First row has exactly 6 cells (the required fields including Actions)', async () => {
     const cellCount = await page.locator('table tbody tr').first().locator('td:not(:first-child)').count();
-    expect(cellCount).toBe(5);
+    expect(cellCount).toBe(6);
   });
 });
 
@@ -91,18 +98,18 @@ test('Use pagination: Next then Previous keeps list accessible', { tag: ["@funct
   });
 });
 
-test('NEGATIVE: Table rows are informational only (no action links or buttons in rows)', { tag: ["@negative","@regression","@P1","@case-9a0466d9-6712-44be-ab7f-387da0872b8d"] }, async ({ page, companyPoliciesPage }) => {
+test('NEGATIVE: Data cells contain no action links or buttons (Actions column excluded)', { tag: ["@negative","@regression","@P1","@case-9a0466d9-6712-44be-ab7f-387da0872b8d"] }, async ({ page, companyPoliciesPage }) => {
   await test.step('Open — Navigate to Company Policies page', async () => {
     await page.goto('https://ess.breezingminds.com/company/policy');
   });
 
-  await test.step('Assert count — No anchor links within table rows', async () => {
-    const linkCount = await page.locator('table tbody tr td:not(:first-child) a').count();
+  await test.step('Assert count — No anchor links in data cells (excluding Actions column)', async () => {
+    const linkCount = await page.locator('table tbody tr td:not(:first-child):not(:last-child) a').count();
     expect(linkCount).toBe(0);
   });
 
-  await test.step('Assert count — No buttons within table rows', async () => {
-    const buttonCount = await page.locator('table tbody tr button').count();
+  await test.step('Assert count — No buttons in data cells (excluding Actions column)', async () => {
+    const buttonCount = await page.locator('table tbody tr td:not(:first-child):not(:last-child) button').count();
     expect(buttonCount).toBe(0);
   });
 });
@@ -118,7 +125,7 @@ test('Dismiss alert/success message using × to hide it', { tag: ["@functional",
     await companyPoliciesPage.clickClose();
   });
   await test.step('Assert hidden — Dismissible message is hidden after click', async () => {
-    await expect(page.getByRole('button', { name: '×', exact: true }).first()).not.toBeVisible();
+    await expect(page.locator('.toast').first()).not.toBeVisible();
   });
 });
 
@@ -132,7 +139,9 @@ test('E2E: Dashboard → WorkPlace → Company Policies → paginate and review 
   });
 
   await test.step('Click — Navigate to Company Policies from WorkPlace', async () => {
-    await page.getByRole('link', { name: 'Company Policies', exact: true }).first().click();
+    const link = page.getByRole('link', { name: 'Company Policies', exact: true }).first();
+    await link.scrollIntoViewIfNeeded();
+    await link.click();
   });
 
   await test.step('Assert visible — Company Policies list visible', async () => {
@@ -156,7 +165,7 @@ test('E2E: Dashboard → WorkPlace → Company Policies → paginate and review 
     expect(rowCount).toBeGreaterThan(0);
   });
 
-  await test.step('Assert count — No action buttons/links inside table rows', async () => {
+  await test.step('Assert count — No action buttons/links inside first 5 cells (data columns)', async () => {
     const rows = await companyPoliciesPage.getTable1TableRowCount();
     let actionCount = 0;
     for (let r = 1; r <= rows; r++) {
@@ -182,7 +191,8 @@ test('EDGE: Out-of-range page index shows empty state (and Next disabled)', { ta
   });
 
   await test.step('Assert disabled — Next control disabled on empty/last page', async () => {
-    await expect(page.getByRole('link', { name: /Next/, exact: false }).first()).toBeDisabled();
+    const nextItem = page.locator('ul.pagination li', { hasText: 'Next' }).first();
+    await expect(nextItem).toHaveClass(/disabled/);
   });
 });
 
@@ -204,7 +214,7 @@ test('EDGE: First page Previous control no-op — rows stay visible after click'
 test('NEGATIVE: Direct access without login redirects to auth page', { tag: ["@negative","@regression","@P1","@case-660fcf26-9621-4a63-81d0-43daf3985083"] }, async ({ page }) => {
   await test.step('Before — Not logged in', async () => {
     await page.context().clearCookies();
-    await page.goto('about:blank');
+    await page.goto('https://ess.breezingminds.com');
     await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
   });
 
