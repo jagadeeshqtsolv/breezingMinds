@@ -20,38 +20,36 @@ test('SMOKE: Open Company Policies list, verify rows and pagination controls are
   });
 });
 
-
 test('Verify table column headers for policy list', { tag: ["@functional","@regression","@P1","@case-135b6fd6-e381-4fe9-9e47-5be1fb65b89d"] }, async ({ page, companyPoliciesPage }) => {
   await test.step('Open — Navigate to Company Policies page', async () => {
     await page.goto('https://ess.breezingminds.com/company/policy');
   });
 
   await test.step("Assert contains — Header contains 'Policy Type'", async () => {
-    const header = await companyPoliciesPage.getTable1TableColumn('Policy Type');
+    const header = await page.getByRole('columnheader', { name: 'Policy Type', exact: true }).innerText();
     expect(String(header)).toContain('Policy Type');
   });
 
   await test.step("Assert contains — Header contains 'Title'", async () => {
-    const header = await companyPoliciesPage.getTable1TableColumn('Title');
+    const header = await page.getByRole('columnheader', { name: 'Title', exact: true }).innerText();
     expect(String(header)).toContain('Title');
   });
 
   await test.step("Assert contains — Header contains 'Description'", async () => {
-    const header = await companyPoliciesPage.getTable1TableColumn('Description');
+    const header = await page.getByRole('columnheader', { name: 'Description', exact: true }).innerText();
     expect(String(header)).toContain('Description');
   });
 
   await test.step("Assert contains — Header contains 'Date Created'", async () => {
-    const header = await companyPoliciesPage.getTable1TableColumn('Date Created');
+    const header = await page.getByRole('columnheader', { name: 'Date Created', exact: true }).innerText();
     expect(String(header)).toContain('Date Created');
   });
 
   await test.step("Assert contains — Header contains 'Last Updated'", async () => {
-    const header = await companyPoliciesPage.getTable1TableColumn('Last Updated');
+    const header = await page.getByRole('columnheader', { name: 'Last Updated', exact: true }).innerText();
     expect(String(header)).toContain('Last Updated');
   });
 });
-
 
 test('Verify first row displays all 5 informational fields (type, title, description, date created, last updated)', { tag: ["@functional","@regression","@P1","@case-2685a1f3-336b-4572-b80d-935c5fbee5fa"] }, async ({ page, companyPoliciesPage }) => {
   await test.step('Open — Navigate to Company Policies page', async () => {
@@ -64,11 +62,10 @@ test('Verify first row displays all 5 informational fields (type, title, descrip
   });
 
   await test.step('Assert count — First row has exactly 5 cells (the required fields)', async () => {
-    const firstRowData = await companyPoliciesPage.getTable1TableRowData(1);
-    expect(firstRowData.length).toBe(5);
+    const cellCount = await page.locator('table tbody tr').first().locator('td').count();
+    expect(cellCount).toBe(5);
   });
 });
-
 
 test('Use pagination: Next then Previous keeps list accessible', { tag: ["@functional","@regression","@P1","@case-c84ec171-bb54-4198-aaaa-ce26c8a09324"] }, async ({ page, companyPoliciesPage }) => {
   await test.step('Open — Navigate to Company Policies page', async () => {
@@ -94,21 +91,21 @@ test('Use pagination: Next then Previous keeps list accessible', { tag: ["@funct
   });
 });
 
-
 test('NEGATIVE: Table rows are informational only (no action links or buttons in rows)', { tag: ["@negative","@regression","@P1","@case-9a0466d9-6712-44be-ab7f-387da0872b8d"] }, async ({ page, companyPoliciesPage }) => {
   await test.step('Open — Navigate to Company Policies page', async () => {
     await page.goto('https://ess.breezingminds.com/company/policy');
   });
 
   await test.step('Assert count — No anchor links within table rows', async () => {
-    await companyPoliciesPage.expectRowLinksInTableRowsCount(0);
+    const linkCount = await page.locator('table tbody tr a').count();
+    expect(linkCount).toBe(0);
   });
 
   await test.step('Assert count — No buttons within table rows', async () => {
-    await companyPoliciesPage.expectRowButtonsInTableRowsCount(0);
+    const buttonCount = await page.locator('table tbody tr button').count();
+    expect(buttonCount).toBe(0);
   });
 });
-
 
 test('Dismiss alert/success message using × to hide it', { tag: ["@functional","@regression","@P2","@case-7d8f371d-9d45-4860-945a-7db824ae716e"] }, async ({ page, companyPoliciesPage }) => {
   await test.step('Open — Navigate to Company Policies page', async () => {
@@ -121,10 +118,9 @@ test('Dismiss alert/success message using × to hide it', { tag: ["@functional",
     await companyPoliciesPage.clickClose();
   });
   await test.step('Assert hidden — Dismissible message is hidden after click', async () => {
-    await companyPoliciesPage.expectCloseHidden();
+    await expect(page.getByRole('button', { name: '×', exact: true }).first()).not.toBeVisible();
   });
 });
-
 
 test('E2E: Dashboard → WorkPlace → Company Policies → paginate and review list', { tag: ["@e2e","@functional","@regression","@P1","@case-76d8cc40-8992-4d01-ad09-c43bec3c3e84"] }, async ({ page, dashboardDashboardPage, companyPoliciesPage }) => {
   await test.step('Open — Open Dashboard (entry point)', async () => {
@@ -136,7 +132,7 @@ test('E2E: Dashboard → WorkPlace → Company Policies → paginate and review 
   });
 
   await test.step('Click — Navigate to Company Policies from WorkPlace', async () => {
-    await companyPoliciesPage.clickCompanyPoliciesWorkPlace();
+    await page.getByRole('link', { name: 'Company Policies', exact: true }).first().click();
   });
 
   await test.step('Assert visible — Company Policies list visible', async () => {
@@ -175,7 +171,6 @@ test('E2E: Dashboard → WorkPlace → Company Policies → paginate and review 
   });
 });
 
-
 test('EDGE: Out-of-range page index shows empty state (and Next disabled)', { tag: ["@edgecase","@negative","@regression","@P2","@case-9ccd3678-85ac-44b8-9c03-120e341edd22"] }, async ({ page, companyPoliciesPage }) => {
   await test.step('Open — Navigate to high page index', async () => {
     await page.goto('https://ess.breezingminds.com/company/policy?page=9999');
@@ -187,10 +182,9 @@ test('EDGE: Out-of-range page index shows empty state (and Next disabled)', { ta
   });
 
   await test.step('Assert disabled — Next control disabled on empty/last page', async () => {
-    await companyPoliciesPage.expectNextDisabled();
+    await expect(page.getByRole('link', { name: /Next/, exact: false }).first()).toBeDisabled();
   });
 });
-
 
 test('EDGE: First page Previous control no-op — rows stay visible after click', { tag: ["@edgecase","@regression","@P2","@case-a92d0b3b-736c-49eb-8990-2a045db5e83a"] }, async ({ page, companyPoliciesPage }) => {
   await test.step('Open — Open first page explicitly', async () => {
@@ -207,10 +201,11 @@ test('EDGE: First page Previous control no-op — rows stay visible after click'
   });
 });
 
-
 test('NEGATIVE: Direct access without login redirects to auth page', { tag: ["@negative","@regression","@P1","@case-660fcf26-9621-4a63-81d0-43daf3985083"] }, async ({ page }) => {
   await test.step('Before — Not logged in', async () => {
-    await useNoLogin(page);
+    await page.context().clearCookies();
+    await page.goto('about:blank');
+    await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
   });
 
   await test.step('Open — Attempt to access Company Policies without login', async () => {

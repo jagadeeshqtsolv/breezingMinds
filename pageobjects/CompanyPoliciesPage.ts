@@ -50,7 +50,7 @@ export class CompanyPoliciesPage {
     myWorkspace: { strategy: 'title' as const, value: 'My Workspace', role: 'generic', actionKind: 'link' as const },
     teamWorkspace: { strategy: 'title' as const, value: 'Team Workspace', role: 'generic', actionKind: 'link' as const },
     workPlace: { strategy: 'title' as const, value: 'Work Place', role: 'generic', scope: 'ul.nav-menu > li', scopeText: 'Work Place', actionKind: 'link' as const },
-    companyPoliciesWorkPlace: { strategy: 'role' as const, value: 'Company Policies', role: 'link', scope: 'ul.nav-menu > li', scopeText: 'Work Place', actionKind: 'link' as const },
+    companyPoliciesWorkPlace: { strategy: 'role' as const, value: 'Company Policies', role: 'link', scope: 'ul.nav-menu > li', scopeText: 'Work Place', actionKind: 'link' as const , index: 0},
     employeeDirectory: { strategy: 'role' as const, value: 'Employee Directory', role: 'link', actionKind: 'link' as const },
     employeeReferrals: { strategy: 'role' as const, value: 'Employee Referrals', role: 'link', actionKind: 'link' as const },
     escalationMatrix: { strategy: 'role' as const, value: 'Escalation Matrix', role: 'link', actionKind: 'link' as const },
@@ -68,10 +68,10 @@ export class CompanyPoliciesPage {
     home: { strategy: 'role' as const, value: 'Home', role: 'link', actionKind: 'link' as const },
     workPlaceOption: { strategy: 'role' as const, value: 'Work Place', role: 'option', actionKind: 'generic' as const },
     companyPolicies: { strategy: 'text' as const, value: 'Company Policies', actionKind: 'generic' as const },
-    close: { strategy: 'role' as const, value: '×', role: 'button', actionKind: 'button' as const },
+    close: { strategy: 'role' as const, value: '×', role: 'button', actionKind: 'button' as const , index: 0},
     closeButton: { strategy: 'role' as const, value: '×', role: 'button', actionKind: 'button' as const },
     previous: { strategy: 'label' as const, value: '« Previous', actionKind: 'generic' as const },
-    next: { strategy: 'role' as const, value: 'Next »', role: 'button', actionKind: 'button' as const },
+    next: { strategy: 'role' as const, value: 'Next »', role: 'button', actionKind: 'button' as const , index: 0},
     breezingMinds: { strategy: 'role' as const, value: 'ESS', role: 'link', actionKind: 'link' as const },
   } as const;
 
