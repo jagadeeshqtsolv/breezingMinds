@@ -1,0 +1,6 @@
+{
+  "id": "0fa8747a-a697-419e-9d38-26a1bd243243",
+  "title": "View employee referral status",
+  "content": "The user can view a list of all employee referrals they have made, with details for each referral including job info, candidate and recruiter details, current application status, referral date, and a resume column. The table is read-only, with no actions, search, or edit features visible. Success and alert messages may appear and can be dismissed.\n\nScreen: Employee Referrals (https://ess.breezingminds.com/my-referral)",
+  "createdAt": "2026-12-07T18:49:46.167Z"
+}

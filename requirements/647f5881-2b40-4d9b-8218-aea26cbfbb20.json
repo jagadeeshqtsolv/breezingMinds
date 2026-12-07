@@ -1,0 +1,6 @@
+{
+  "id": "647f5881-2b40-4d9b-8218-aea26cbfbb20",
+  "title": "View and Search Announcements",
+  "content": "The user can browse all announcements, view details of any announcement, filter announcements by 'All' or 'Unread', and search announcements by title or description. When viewing an announcement, the user can read the full announcement, see the sender and date/time, and download any attached files. Messages such as alerts or notifications may be displayed at the top.\n\nScreen: Announcement (https://ess.breezingminds.com/announcements/view)",
+  "createdAt": "2026-12-07T18:45:56.031Z"
+}

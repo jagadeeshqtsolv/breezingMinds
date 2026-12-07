@@ -1,0 +1,6 @@
+{
+  "id": "f5b22c53-05e1-495b-a8a5-984cc0b4d221",
+  "title": "Search and View Claim Requests",
+  "content": "Users can search and filter claim requests by expense type, specific expense, date range, status, and employee. All matching claims are listed with details including claim ID, employee, expense type, claimed/approved amounts, status, expected payment date, submission and update dates. Success is defined as users being able to find and review any relevant claim request(s) using the filters and view their details in the table below.\n\nScreen: Claim Requests (https://ess.breezingminds.com/team/claim/request)",
+  "createdAt": "2026-12-07T18:48:25.979Z"
+}

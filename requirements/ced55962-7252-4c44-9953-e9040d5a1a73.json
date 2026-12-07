@@ -1,0 +1,6 @@
+{
+  "id": "ced55962-7252-4c44-9953-e9040d5a1a73",
+  "title": "View probation reviews",
+  "content": "The user can view a table of probation review records for multiple employees. Each record displays the employee name and ID, their total score, whether their confirmation status is 'Yes', their confirmation date, and their due date. Users can add feedback by clicking the 'Add Feedback' link. The screen can display success alerts/messages which can be dismissed.\n\nScreen: Probation Reviews (https://ess.breezingminds.com/probation-feedback)",
+  "createdAt": "2026-12-07T18:48:33.060Z"
+}

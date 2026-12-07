@@ -1,0 +1,39 @@
+{
+  "id": "9a0466d9-6712-44be-ab7f-387da0872b8d",
+  "testPlanId": "6f8efc49-6429-44ef-84b4-b902c91f952b",
+  "requirementId": "f72a94c4-fea2-459c-a338-708fb7224938",
+  "suiteName": "Company Policies - Browse and Pagination",
+  "case": {
+    "id": "9a0466d9-6712-44be-ab7f-387da0872b8d",
+    "title": "NEGATIVE: Table rows are informational only (no action links or buttons in rows)",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "na1",
+        "action": "openUrl",
+        "targetDescription": "Navigate to Company Policies page",
+        "value": "https://ess.breezingminds.com/company/policy"
+      },
+      {
+        "id": "na2",
+        "action": "assertCount",
+        "targetDescription": "No anchor links within table rows",
+        "locatorHint": "table tbody tr a"
+      },
+      {
+        "id": "na3",
+        "action": "assertCount",
+        "targetDescription": "No buttons within table rows",
+        "locatorHint": "table tbody tr button"
+      }
+    ],
+    "tags": [
+      "@negative",
+      "@regression"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "id": "05f4736f-bf8d-4eeb-b5e3-3a47337eab75",
+  "title": "View and Filter Leave Applications",
+  "content": "Users can view their previously applied leaves in a table, with details on leave type, dates, duration, and current status. The user can filter the leave records by status (Pending, Approved, Rejected, Cancelled) and by leave type (multiple specific options), as well as search by leave type text. The filtered results update the table below. Pagination is provided if there are more than 20 entries. The user should be able to confirm the details and current status (e.g., all sample entries are Pending).\n\nScreen: Apply Leave (https://ess.breezingminds.com/leave)",
+  "createdAt": "2026-12-07T18:46:06.541Z"
+}

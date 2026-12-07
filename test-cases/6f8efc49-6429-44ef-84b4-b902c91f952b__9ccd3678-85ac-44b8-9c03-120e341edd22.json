@@ -1,0 +1,41 @@
+{
+  "id": "9ccd3678-85ac-44b8-9c03-120e341edd22",
+  "testPlanId": "6f8efc49-6429-44ef-84b4-b902c91f952b",
+  "requirementId": "f72a94c4-fea2-459c-a338-708fb7224938",
+  "suiteName": "Company Policies - Browse and Pagination",
+  "case": {
+    "id": "9ccd3678-85ac-44b8-9c03-120e341edd22",
+    "title": "EDGE: Out-of-range page index shows empty state (and Next disabled)",
+    "priority": "P2",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "ed1",
+        "action": "openUrl",
+        "targetDescription": "Navigate to high page index",
+        "value": "https://ess.breezingminds.com/company/policy?page=9999"
+      },
+      {
+        "id": "ed2",
+        "action": "assertContainsText",
+        "targetDescription": "Empty state message is displayed in table body",
+        "locatorHint": "table tbody",
+        "assertion": "No data"
+      },
+      {
+        "id": "ed3",
+        "action": "assertDisabled",
+        "targetDescription": "Next control disabled on empty/last page",
+        "locatorHint": "button[aria-label='Next']"
+      }
+    ],
+    "tags": [
+      "@edgecase",
+      "@negative",
+      "@regression"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "id": "472ef6aa-1a16-4581-8327-b33359e3d66c",
+  "title": "Approve or Reject Team Leave Requests",
+  "content": "This screen allows users to view, filter, and process leave requests for their team members. Users can search by employee, leave type, or request status. The leave requests table displays relevant information such as employee name, leave type, duration, and status. Users can select requests and use the Approve or Reject buttons to manage them. Success alerts appear when actions are taken. A user can only see requests for their own team.\n\nScreen: Leave Approvals (https://ess.breezingminds.com/leave/request-team)",
+  "createdAt": "2026-12-07T18:47:52.378Z"
+}

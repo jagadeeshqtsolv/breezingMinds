@@ -1,0 +1,6 @@
+{
+  "id": "2e78b902-22d6-42f5-a993-5f4f999b928d",
+  "title": "Manage team resignations",
+  "content": "Users can view and filter the resignation records of employees within their team. Filters include employee, department, work location, status, date range, and resignation status. The resulting list shows employee details, status, resignation type, important resignation dates, and approval statuses. Actions are possible (though not detailed in this view) per resignation entry. Success is when correct filters show the intended subset of records.\n\nScreen: Team Resignation (https://ess.breezingminds.com/resignation/teams)",
+  "createdAt": "2026-12-07T18:49:06.421Z"
+}

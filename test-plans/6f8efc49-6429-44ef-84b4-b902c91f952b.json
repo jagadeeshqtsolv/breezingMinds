@@ -1,0 +1,447 @@
+{
+  "id": "6f8efc49-6429-44ef-84b4-b902c91f952b",
+  "requirementId": "f72a94c4-fea2-459c-a338-708fb7224938",
+  "model": "gpt-5",
+  "createdAt": "2026-12-07T18:54:06.977Z",
+  "plan": {
+    "version": 1,
+    "suiteName": "Company Policies - Browse and Pagination",
+    "cases": [
+      {
+        "id": "b157fea7-0292-4024-be21-650f4398b3f0",
+        "title": "SMOKE: Open Company Policies list, verify rows and pagination controls are visible",
+        "priority": "P0",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "s1",
+            "action": "openUrl",
+            "targetDescription": "Navigate to Company Policies page",
+            "value": "https://ess.breezingminds.com/company/policy"
+          },
+          {
+            "id": "s2",
+            "action": "assertVisible",
+            "targetDescription": "Company Policies main section visible",
+            "screenName": "CompanyPoliciesPage",
+            "pageObjectMethod": "expectCompanyPoliciesVisible"
+          },
+          {
+            "id": "s3",
+            "action": "assertCountGreaterThan",
+            "targetDescription": "At least one policy row is shown",
+            "locatorHint": "table tbody tr"
+          },
+          {
+            "id": "s4",
+            "action": "assertVisible",
+            "targetDescription": "Next pagination control visible",
+            "screenName": "CompanyPoliciesPage",
+            "pageObjectMethod": "expectNextVisible"
+          },
+          {
+            "id": "s5",
+            "action": "assertVisible",
+            "targetDescription": "Previous pagination control visible",
+            "screenName": "CompanyPoliciesPage",
+            "pageObjectMethod": "expectPreviousVisible"
+          }
+        ],
+        "tags": [
+          "@smoke",
+          "@functional",
+          "@regression"
+        ]
+      },
+      {
+        "id": "135b6fd6-e381-4fe9-9e47-5be1fb65b89d",
+        "title": "Verify table column headers for policy list",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "h1",
+            "action": "openUrl",
+            "targetDescription": "Navigate to Company Policies page",
+            "value": "https://ess.breezingminds.com/company/policy"
+          },
+          {
+            "id": "h2",
+            "action": "assertContainsText",
+            "targetDescription": "Header contains 'Policy Type'",
+            "locatorHint": "table thead",
+            "assertion": "Policy Type"
+          },
+          {
+            "id": "h3",
+            "action": "assertContainsText",
+            "targetDescription": "Header contains 'Title'",
+            "locatorHint": "table thead",
+            "assertion": "Title"
+          },
+          {
+            "id": "h4",
+            "action": "assertContainsText",
+            "targetDescription": "Header contains 'Description'",
+            "locatorHint": "table thead",
+            "assertion": "Description"
+          },
+          {
+            "id": "h5",
+            "action": "assertContainsText",
+            "targetDescription": "Header contains 'Date Created'",
+            "locatorHint": "table thead",
+            "assertion": "Date Created"
+          },
+          {
+            "id": "h6",
+            "action": "assertContainsText",
+            "targetDescription": "Header contains 'Last Updated'",
+            "locatorHint": "table thead",
+            "assertion": "Last Updated"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@regression"
+        ]
+      },
+      {
+        "id": "2685a1f3-336b-4572-b80d-935c5fbee5fa",
+        "title": "Verify first row displays all 5 informational fields (type, title, description, date created, last updated)",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "r1",
+            "action": "openUrl",
+            "targetDescription": "Navigate to Company Policies page",
+            "value": "https://ess.breezingminds.com/company/policy"
+          },
+          {
+            "id": "r2",
+            "action": "assertCountGreaterThan",
+            "targetDescription": "Ensure at least one row exists",
+            "locatorHint": "table tbody tr"
+          },
+          {
+            "id": "r3",
+            "action": "assertCount",
+            "targetDescription": "First row has exactly 5 cells (the required fields)",
+            "locatorHint": "table tbody tr:first-child td"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@regression"
+        ]
+      },
+      {
+        "id": "c84ec171-bb54-4198-aaaa-ce26c8a09324",
+        "title": "Use pagination: Next then Previous keeps list accessible",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "p1",
+            "action": "openUrl",
+            "targetDescription": "Navigate to Company Policies page",
+            "value": "https://ess.breezingminds.com/company/policy"
+          },
+          {
+            "id": "p2",
+            "action": "tap",
+            "targetDescription": "Click Next pagination",
+            "screenName": "CompanyPoliciesPage",
+            "pageObjectMethod": "clickNext"
+          },
+          {
+            "id": "p3",
+            "action": "assertCountGreaterThan",
+            "targetDescription": "Rows still visible after Next",
+            "locatorHint": "table tbody tr"
+          },
+          {
+            "id": "p4",
+            "action": "tap",
+            "targetDescription": "Click Previous pagination",
+            "screenName": "CompanyPoliciesPage",
+            "pageObjectMethod": "clickPrevious"
+          },
+          {
+            "id": "p5",
+            "action": "assertCountGreaterThan",
+            "targetDescription": "Rows visible after navigating back",
+            "locatorHint": "table tbody tr"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@regression"
+        ]
+      },
+      {
+        "id": "9a0466d9-6712-44be-ab7f-387da0872b8d",
+        "title": "NEGATIVE: Table rows are informational only (no action links or buttons in rows)",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "na1",
+            "action": "openUrl",
+            "targetDescription": "Navigate to Company Policies page",
+            "value": "https://ess.breezingminds.com/company/policy"
+          },
+          {
+            "id": "na2",
+            "action": "assertCount",
+            "targetDescription": "No anchor links within table rows",
+            "locatorHint": "table tbody tr a"
+          },
+          {
+            "id": "na3",
+            "action": "assertCount",
+            "targetDescription": "No buttons within table rows",
+            "locatorHint": "table tbody tr button"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "7d8f371d-9d45-4860-945a-7db824ae716e",
+        "title": "Dismiss alert/success message using × to hide it",
+        "priority": "P2",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "al1",
+            "action": "openUrl",
+            "targetDescription": "Navigate to Company Policies page",
+            "value": "https://ess.breezingminds.com/company/policy"
+          },
+          {
+            "id": "al2",
+            "action": "assertVisible",
+            "targetDescription": "Dismissible message close (×) is visible",
+            "screenName": "CompanyPoliciesPage",
+            "pageObjectMethod": "expectCloseVisible"
+          },
+          {
+            "id": "al3",
+            "action": "tap",
+            "targetDescription": "Click × to dismiss message",
+            "screenName": "CompanyPoliciesPage",
+            "pageObjectMethod": "clickClose"
+          },
+          {
+            "id": "al4",
+            "action": "assertHidden",
+            "targetDescription": "Dismissible message is hidden after click",
+            "screenName": "CompanyPoliciesPage",
+            "pageObjectMethod": "expectCloseHidden"
+          }
+        ],
+        "tags": [
+          "@functional",
+          "@regression"
+        ]
+      },
+      {
+        "id": "76d8cc40-8992-4d01-ad09-c43bec3c3e84",
+        "title": "E2E: Dashboard → WorkPlace → Company Policies → paginate and review list",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "e1",
+            "action": "openUrl",
+            "targetDescription": "Open Dashboard (entry point)",
+            "value": "https://ess.breezingminds.com/dashboard"
+          },
+          {
+            "id": "e2",
+            "action": "tap",
+            "targetDescription": "Open WorkPlace from Dashboard",
+            "screenName": "DashboardDashboardPage",
+            "pageObjectMethod": "clickWorkPlace"
+          },
+          {
+            "id": "e3",
+            "action": "tap",
+            "targetDescription": "Navigate to Company Policies from WorkPlace",
+            "screenName": "CompanyPoliciesPage",
+            "pageObjectMethod": "clickCompanyPoliciesWorkPlace"
+          },
+          {
+            "id": "e4",
+            "action": "assertVisible",
+            "targetDescription": "Company Policies list visible",
+            "screenName": "CompanyPoliciesPage",
+            "pageObjectMethod": "expectCompanyPoliciesVisible"
+          },
+          {
+            "id": "e5",
+            "action": "tap",
+            "targetDescription": "Go to next page",
+            "screenName": "CompanyPoliciesPage",
+            "pageObjectMethod": "clickNext"
+          },
+          {
+            "id": "e6",
+            "action": "tap",
+            "targetDescription": "Go to next page again",
+            "screenName": "CompanyPoliciesPage",
+            "pageObjectMethod": "clickNext"
+          },
+          {
+            "id": "e7",
+            "action": "tap",
+            "targetDescription": "Return to previous page",
+            "screenName": "CompanyPoliciesPage",
+            "pageObjectMethod": "clickPrevious"
+          },
+          {
+            "id": "e8",
+            "action": "assertCountGreaterThan",
+            "targetDescription": "Ensure policies list is populated",
+            "locatorHint": "table tbody tr"
+          },
+          {
+            "id": "e9",
+            "action": "assertCount",
+            "targetDescription": "No action buttons/links inside table rows",
+            "locatorHint": "table tbody tr a, table tbody tr button"
+          }
+        ],
+        "tags": [
+          "@e2e",
+          "@functional",
+          "@regression"
+        ]
+      },
+      {
+        "id": "9ccd3678-85ac-44b8-9c03-120e341edd22",
+        "title": "EDGE: Out-of-range page index shows empty state (and Next disabled)",
+        "priority": "P2",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "ed1",
+            "action": "openUrl",
+            "targetDescription": "Navigate to high page index",
+            "value": "https://ess.breezingminds.com/company/policy?page=9999"
+          },
+          {
+            "id": "ed2",
+            "action": "assertContainsText",
+            "targetDescription": "Empty state message is displayed in table body",
+            "locatorHint": "table tbody",
+            "assertion": "No data"
+          },
+          {
+            "id": "ed3",
+            "action": "assertDisabled",
+            "targetDescription": "Next control disabled on empty/last page",
+            "locatorHint": "button[aria-label='Next']"
+          }
+        ],
+        "tags": [
+          "@edgecase",
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "a92d0b3b-736c-49eb-8990-2a045db5e83a",
+        "title": "EDGE: First page Previous control no-op — rows stay visible after click",
+        "priority": "P2",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "fp1",
+            "action": "openUrl",
+            "targetDescription": "Open first page explicitly",
+            "value": "https://ess.breezingminds.com/company/policy?page=1"
+          },
+          {
+            "id": "fp2",
+            "action": "tap",
+            "targetDescription": "Click Previous on first page",
+            "screenName": "CompanyPoliciesPage",
+            "pageObjectMethod": "clickPrevious"
+          },
+          {
+            "id": "fp3",
+            "action": "assertCountGreaterThan",
+            "targetDescription": "Rows remain visible after clicking Previous at first page",
+            "locatorHint": "table tbody tr"
+          }
+        ],
+        "tags": [
+          "@edgecase",
+          "@regression"
+        ]
+      },
+      {
+        "id": "660fcf26-9621-4a63-81d0-43daf3985083",
+        "title": "NEGATIVE: Direct access without login redirects to auth page",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [
+          "Not logged in"
+        ],
+        "steps": [
+          {
+            "id": "nl1",
+            "action": "openUrl",
+            "targetDescription": "Attempt to access Company Policies without login",
+            "value": "https://ess.breezingminds.com/company/policy"
+          },
+          {
+            "id": "nl2",
+            "action": "assertContainsText",
+            "targetDescription": "Login page content is shown",
+            "locatorHint": "body",
+            "assertion": "Login"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      }
+    ]
+  }
+}

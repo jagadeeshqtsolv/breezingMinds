@@ -1,0 +1,6 @@
+{
+  "id": "17c62d4d-8699-45ab-8c68-c1e1d44c0e6b",
+  "title": "View Flexi Benefit Declaration Status",
+  "content": "The user can view the current status of the Flexi Benefit Declaration. The page clearly informs the user that the declaration window for the current financial year is closed. There are no fields for submission or editing; the only instruction is that declarations can be made in the next cycle starting April. Success is evidenced by the presence of the informative alert message.\n\nScreen: Flexi Benefit Plan (https://ess.breezingminds.com/flexi-benefit)",
+  "createdAt": "2026-12-07T18:47:11.583Z"
+}

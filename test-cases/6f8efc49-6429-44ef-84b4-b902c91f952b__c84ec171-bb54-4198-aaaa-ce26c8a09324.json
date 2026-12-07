@@ -1,0 +1,53 @@
+{
+  "id": "c84ec171-bb54-4198-aaaa-ce26c8a09324",
+  "testPlanId": "6f8efc49-6429-44ef-84b4-b902c91f952b",
+  "requirementId": "f72a94c4-fea2-459c-a338-708fb7224938",
+  "suiteName": "Company Policies - Browse and Pagination",
+  "case": {
+    "id": "c84ec171-bb54-4198-aaaa-ce26c8a09324",
+    "title": "Use pagination: Next then Previous keeps list accessible",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "p1",
+        "action": "openUrl",
+        "targetDescription": "Navigate to Company Policies page",
+        "value": "https://ess.breezingminds.com/company/policy"
+      },
+      {
+        "id": "p2",
+        "action": "tap",
+        "targetDescription": "Click Next pagination",
+        "screenName": "CompanyPoliciesPage",
+        "pageObjectMethod": "clickNext"
+      },
+      {
+        "id": "p3",
+        "action": "assertCountGreaterThan",
+        "targetDescription": "Rows still visible after Next",
+        "locatorHint": "table tbody tr"
+      },
+      {
+        "id": "p4",
+        "action": "tap",
+        "targetDescription": "Click Previous pagination",
+        "screenName": "CompanyPoliciesPage",
+        "pageObjectMethod": "clickPrevious"
+      },
+      {
+        "id": "p5",
+        "action": "assertCountGreaterThan",
+        "targetDescription": "Rows visible after navigating back",
+        "locatorHint": "table tbody tr"
+      }
+    ],
+    "tags": [
+      "@functional",
+      "@regression"
+    ]
+  }
+}

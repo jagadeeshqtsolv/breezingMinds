@@ -1,0 +1,55 @@
+{
+  "id": "b157fea7-0292-4024-be21-650f4398b3f0",
+  "testPlanId": "6f8efc49-6429-44ef-84b4-b902c91f952b",
+  "requirementId": "f72a94c4-fea2-459c-a338-708fb7224938",
+  "suiteName": "Company Policies - Browse and Pagination",
+  "case": {
+    "id": "b157fea7-0292-4024-be21-650f4398b3f0",
+    "title": "SMOKE: Open Company Policies list, verify rows and pagination controls are visible",
+    "priority": "P0",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "s1",
+        "action": "openUrl",
+        "targetDescription": "Navigate to Company Policies page",
+        "value": "https://ess.breezingminds.com/company/policy"
+      },
+      {
+        "id": "s2",
+        "action": "assertVisible",
+        "targetDescription": "Company Policies main section visible",
+        "screenName": "CompanyPoliciesPage",
+        "pageObjectMethod": "expectCompanyPoliciesVisible"
+      },
+      {
+        "id": "s3",
+        "action": "assertCountGreaterThan",
+        "targetDescription": "At least one policy row is shown",
+        "locatorHint": "table tbody tr"
+      },
+      {
+        "id": "s4",
+        "action": "assertVisible",
+        "targetDescription": "Next pagination control visible",
+        "screenName": "CompanyPoliciesPage",
+        "pageObjectMethod": "expectNextVisible"
+      },
+      {
+        "id": "s5",
+        "action": "assertVisible",
+        "targetDescription": "Previous pagination control visible",
+        "screenName": "CompanyPoliciesPage",
+        "pageObjectMethod": "expectPreviousVisible"
+      }
+    ],
+    "tags": [
+      "@smoke",
+      "@functional",
+      "@regression"
+    ]
+  }
+}

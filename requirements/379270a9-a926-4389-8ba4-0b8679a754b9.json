@@ -1,0 +1,6 @@
+{
+  "id": "379270a9-a926-4389-8ba4-0b8679a754b9",
+  "title": "Show investment declaration status for New Tax Regime",
+  "content": "The user sees that the 'Investment Declaration Window' and 'Proof Submission Window' are both closed for the selected fiscal year. The screen confirms that the user has chosen the New Tax Regime and informs them that investment declarations are not required under this regime. No data entry or upload is possible. Success and alert messages may be displayed and can be dismissed.\n\nScreen: Investment Declaration (https://ess.breezingminds.com/investment)",
+  "createdAt": "2026-12-07T18:47:21.489Z"
+}

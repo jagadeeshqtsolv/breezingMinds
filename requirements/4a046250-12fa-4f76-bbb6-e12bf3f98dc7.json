@@ -1,0 +1,6 @@
+{
+  "id": "4a046250-12fa-4f76-bbb6-e12bf3f98dc7",
+  "title": "View and manage employee dashboard",
+  "content": "This screen provides employees with an overview of their workflow and activities, including leave balance, WFH quota, timesheet submissions, helpdesk tickets, business referrals, and ideas. It displays key widgets for applying leave, logging hours, raising tickets, and more. Users can view and act on manager actions, attendance summaries, upcoming birthdays and anniversaries, holiday lists, and recent announcements. Success is the user being able to navigate and take direct actions (apply, log, refer, review, etc.) on these widgets.\n\nScreen: Dashboard (https://ess.breezingminds.com/)",
+  "createdAt": "2026-12-07T18:45:37.375Z"
+}

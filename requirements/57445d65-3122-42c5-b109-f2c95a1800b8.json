@@ -1,0 +1,6 @@
+{
+  "id": "57445d65-3122-42c5-b109-f2c95a1800b8",
+  "title": "Assign and View KRA/KPI Goals for Reportees",
+  "content": "The user can filter and view assigned KRA/KPI goals for their reportees. They can select an employee and a financial year using the provided dropdown filters. Upon searching, a table lists each employee’s name, designation, assigned period, and the dates created/updated. Pagination controls allow navigation through multiple records. Alerts display the results of actions (e.g., Success messages).\n\nScreen: Set Goals (KRA/KPI) (https://ess.breezingminds.com/manager/kra-kpi/reportees)",
+  "createdAt": "2026-12-07T18:48:43.182Z"
+}

@@ -1,0 +1,82 @@
+{
+  "id": "76d8cc40-8992-4d01-ad09-c43bec3c3e84",
+  "testPlanId": "6f8efc49-6429-44ef-84b4-b902c91f952b",
+  "requirementId": "f72a94c4-fea2-459c-a338-708fb7224938",
+  "suiteName": "Company Policies - Browse and Pagination",
+  "case": {
+    "id": "76d8cc40-8992-4d01-ad09-c43bec3c3e84",
+    "title": "E2E: Dashboard → WorkPlace → Company Policies → paginate and review list",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "e1",
+        "action": "openUrl",
+        "targetDescription": "Open Dashboard (entry point)",
+        "value": "https://ess.breezingminds.com/dashboard"
+      },
+      {
+        "id": "e2",
+        "action": "tap",
+        "targetDescription": "Open WorkPlace from Dashboard",
+        "screenName": "DashboardDashboardPage",
+        "pageObjectMethod": "clickWorkPlace"
+      },
+      {
+        "id": "e3",
+        "action": "tap",
+        "targetDescription": "Navigate to Company Policies from WorkPlace",
+        "screenName": "CompanyPoliciesPage",
+        "pageObjectMethod": "clickCompanyPoliciesWorkPlace"
+      },
+      {
+        "id": "e4",
+        "action": "assertVisible",
+        "targetDescription": "Company Policies list visible",
+        "screenName": "CompanyPoliciesPage",
+        "pageObjectMethod": "expectCompanyPoliciesVisible"
+      },
+      {
+        "id": "e5",
+        "action": "tap",
+        "targetDescription": "Go to next page",
+        "screenName": "CompanyPoliciesPage",
+        "pageObjectMethod": "clickNext"
+      },
+      {
+        "id": "e6",
+        "action": "tap",
+        "targetDescription": "Go to next page again",
+        "screenName": "CompanyPoliciesPage",
+        "pageObjectMethod": "clickNext"
+      },
+      {
+        "id": "e7",
+        "action": "tap",
+        "targetDescription": "Return to previous page",
+        "screenName": "CompanyPoliciesPage",
+        "pageObjectMethod": "clickPrevious"
+      },
+      {
+        "id": "e8",
+        "action": "assertCountGreaterThan",
+        "targetDescription": "Ensure policies list is populated",
+        "locatorHint": "table tbody tr"
+      },
+      {
+        "id": "e9",
+        "action": "assertCount",
+        "targetDescription": "No action buttons/links inside table rows",
+        "locatorHint": "table tbody tr a, table tbody tr button"
+      }
+    ],
+    "tags": [
+      "@e2e",
+      "@functional",
+      "@regression"
+    ]
+  }
+}
