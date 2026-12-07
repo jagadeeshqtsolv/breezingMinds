@@ -1,0 +1,62 @@
+{
+  "id": "135b6fd6-e381-4fe9-9e47-5be1fb65b89d",
+  "testPlanId": "6f8efc49-6429-44ef-84b4-b902c91f952b",
+  "requirementId": "f72a94c4-fea2-459c-a338-708fb7224938",
+  "suiteName": "Company Policies - Browse and Pagination",
+  "case": {
+    "id": "135b6fd6-e381-4fe9-9e47-5be1fb65b89d",
+    "title": "Verify table column headers for policy list",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "h1",
+        "action": "openUrl",
+        "targetDescription": "Navigate to Company Policies page",
+        "value": "https://ess.breezingminds.com/company/policy"
+      },
+      {
+        "id": "h2",
+        "action": "assertContainsText",
+        "targetDescription": "Header contains 'Policy Type'",
+        "locatorHint": "table thead",
+        "assertion": "Policy Type"
+      },
+      {
+        "id": "h3",
+        "action": "assertContainsText",
+        "targetDescription": "Header contains 'Title'",
+        "locatorHint": "table thead",
+        "assertion": "Title"
+      },
+      {
+        "id": "h4",
+        "action": "assertContainsText",
+        "targetDescription": "Header contains 'Description'",
+        "locatorHint": "table thead",
+        "assertion": "Description"
+      },
+      {
+        "id": "h5",
+        "action": "assertContainsText",
+        "targetDescription": "Header contains 'Date Created'",
+        "locatorHint": "table thead",
+        "assertion": "Date Created"
+      },
+      {
+        "id": "h6",
+        "action": "assertContainsText",
+        "targetDescription": "Header contains 'Last Updated'",
+        "locatorHint": "table thead",
+        "assertion": "Last Updated"
+      }
+    ],
+    "tags": [
+      "@functional",
+      "@regression"
+    ]
+  }
+}

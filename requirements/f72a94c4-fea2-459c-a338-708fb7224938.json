@@ -1,0 +1,6 @@
+{
+  "id": "f72a94c4-fea2-459c-a338-708fb7224938",
+  "title": "Browse company policies",
+  "content": "The user can view a paginated list of company policy documents, each showing the policy type, title, description, date created, and last updated. Table rows are informational only; there are no visible actions. The user can dismiss alert or success messages using the '×' button. Navigation controls allow browsing through multiple pages. Success is when users can review and understand all listed company policies.\n\nScreen: Company Policies (https://ess.breezingminds.com/company/policy)",
+  "createdAt": "2026-12-07T18:49:15.150Z"
+}

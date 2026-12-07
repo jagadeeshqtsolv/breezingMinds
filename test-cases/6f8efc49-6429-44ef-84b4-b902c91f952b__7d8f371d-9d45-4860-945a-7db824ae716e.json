@@ -1,0 +1,48 @@
+{
+  "id": "7d8f371d-9d45-4860-945a-7db824ae716e",
+  "testPlanId": "6f8efc49-6429-44ef-84b4-b902c91f952b",
+  "requirementId": "f72a94c4-fea2-459c-a338-708fb7224938",
+  "suiteName": "Company Policies - Browse and Pagination",
+  "case": {
+    "id": "7d8f371d-9d45-4860-945a-7db824ae716e",
+    "title": "Dismiss alert/success message using × to hide it",
+    "priority": "P2",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "al1",
+        "action": "openUrl",
+        "targetDescription": "Navigate to Company Policies page",
+        "value": "https://ess.breezingminds.com/company/policy"
+      },
+      {
+        "id": "al2",
+        "action": "assertVisible",
+        "targetDescription": "Dismissible message close (×) is visible",
+        "screenName": "CompanyPoliciesPage",
+        "pageObjectMethod": "expectCloseVisible"
+      },
+      {
+        "id": "al3",
+        "action": "tap",
+        "targetDescription": "Click × to dismiss message",
+        "screenName": "CompanyPoliciesPage",
+        "pageObjectMethod": "clickClose"
+      },
+      {
+        "id": "al4",
+        "action": "assertHidden",
+        "targetDescription": "Dismissible message is hidden after click",
+        "screenName": "CompanyPoliciesPage",
+        "pageObjectMethod": "expectCloseHidden"
+      }
+    ],
+    "tags": [
+      "@functional",
+      "@regression"
+    ]
+  }
+}

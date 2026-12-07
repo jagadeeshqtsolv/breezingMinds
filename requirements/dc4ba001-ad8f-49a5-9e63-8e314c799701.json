@@ -1,0 +1,6 @@
+{
+  "id": "dc4ba001-ad8f-49a5-9e63-8e314c799701",
+  "title": "View and filter expense claims",
+  "content": "The user can view a list of their submitted expense claims, with columns for Claim ID, Expense Type, Expense Dates, Claimed and Approved Amounts, Status, Payment and Submission Dates, and Actions. Users can filter claims using Expense Type, Expense, From and To Dates, and Status. They can search or reset the filters to update the displayed records. The screen also allows navigation to submit a new claim via the Submit Claim link.\n\nScreen: My Claim (https://ess.breezingminds.com/claim/my)",
+  "createdAt": "2026-12-07T18:47:03.403Z"
+}

@@ -1,0 +1,6 @@
+{
+  "id": "296cf472-b55a-4f1d-9485-3d52e60ee6e1",
+  "title": "Browse and search the employee directory",
+  "content": "Users can search, filter, and browse employee records by Employee ID, Name, Email, Mobile, or Work Location using the provided fields and dropdown. The user can select 'My Team' to filter results to their team. The results table displays key details for each employee, including designation and manager, and supports pagination to browse all records. Users can reset filters to restore the full directory.\n\nScreen: Employee Directory (https://ess.breezingminds.com/employee-directory)",
+  "createdAt": "2026-12-07T18:49:33.364Z"
+}

@@ -1,0 +1,6 @@
+{
+  "id": "ccc5c4fe-02e2-49c4-85a5-ff343ba309d7",
+  "title": "Submit a resignation request",
+  "content": "The user can submit a resignation by selecting a required reason type, optionally entering a last working day, optionally attaching a file, and entering a required reason for resignation. There are options to cancel or submit the form. Required fields are marked with an asterisk. The user can also access the resignation policy as reference. Any messages (alerts or success) are shown at the top.\n\nScreen: Resignation form (https://ess.breezingminds.com/resignation/my-resignation)",
+  "createdAt": "2026-12-07T18:47:42.306Z"
+}

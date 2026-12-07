@@ -1,0 +1,6 @@
+{
+  "id": "0cca2a64-97cc-40d4-b0bd-794a9ffa9433",
+  "title": "Submit Self Performance Review",
+  "content": "The user can select a financial year and period, view and rate themselves across KPIs under multiple KRAs, and enter comments for each. They must also fill required text fields for goals, achievements, next period objectives, action plan, training areas, and remarks. Self ratings are entered via dropdown (1-5). Success or error messages appear at the top as needed. Submission is successful when all required fields are completed appropriately.\n\nScreen: Add Performance Review (https://ess.breezingminds.com/performance-review-employee)",
+  "createdAt": "2026-12-07T18:47:32.345Z"
+}

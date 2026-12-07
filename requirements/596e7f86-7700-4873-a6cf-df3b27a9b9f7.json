@@ -1,0 +1,6 @@
+{
+  "id": "596e7f86-7700-4873-a6cf-df3b27a9b9f7",
+  "title": "View personal attendance record",
+  "content": "The user can view their daily attendance status for a selected month, including types such as Present, Leave, Work From Home, and Holidays/Weekends. For days marked Present, the screen displays clock-in, clock-out times, and total hours worked. The user can jump to the previous or next month and view attendance for those periods. A legend clarifies each status code. The 'My Attendance Correction' link allows for making corrections, though this screen shows only the attendance summary.\n\nScreen: My Attendance (https://ess.breezingminds.com/my-attendance)",
+  "createdAt": "2026-12-07T18:46:17.274Z"
+}

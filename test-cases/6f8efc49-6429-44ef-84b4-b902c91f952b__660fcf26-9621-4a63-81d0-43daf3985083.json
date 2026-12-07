@@ -1,0 +1,36 @@
+{
+  "id": "660fcf26-9621-4a63-81d0-43daf3985083",
+  "testPlanId": "6f8efc49-6429-44ef-84b4-b902c91f952b",
+  "requirementId": "f72a94c4-fea2-459c-a338-708fb7224938",
+  "suiteName": "Company Policies - Browse and Pagination",
+  "case": {
+    "id": "660fcf26-9621-4a63-81d0-43daf3985083",
+    "title": "NEGATIVE: Direct access without login redirects to auth page",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [
+      "Not logged in"
+    ],
+    "steps": [
+      {
+        "id": "nl1",
+        "action": "openUrl",
+        "targetDescription": "Attempt to access Company Policies without login",
+        "value": "https://ess.breezingminds.com/company/policy"
+      },
+      {
+        "id": "nl2",
+        "action": "assertContainsText",
+        "targetDescription": "Login page content is shown",
+        "locatorHint": "body",
+        "assertion": "Login"
+      }
+    ],
+    "tags": [
+      "@negative",
+      "@regression"
+    ]
+  }
+}

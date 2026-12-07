@@ -1,0 +1,6 @@
+{
+  "id": "40dac800-d8c2-4ae9-ac90-de9ddba8e4ff",
+  "title": "View team performance review records",
+  "content": "Managers can view a paginated table of their team's performance review records for the selected financial years and periods. Each entry shows the employee name, designation, employee rating, manager rating, financial year, review period, last updated date, and current review status. No actions or edits can be performed on this view. Success is indicated by being able to find and review individual records and statuses across review cycles.\n\nScreen: Team Reviews (https://ess.breezingminds.com/manager-performance-review)",
+  "createdAt": "2026-12-07T18:48:55.592Z"
+}

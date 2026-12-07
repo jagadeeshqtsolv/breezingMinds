@@ -1,0 +1,6 @@
+{
+  "id": "6f575832-28b4-4343-bfeb-6a8d193a7337",
+  "title": "View and filter timesheets",
+  "content": "The user can review a list of their timesheet entries, filter them by project, date range, or status (Pending, Approved, Disapproved, On Leave), and search for specific entries. Users can also export the filtered results and open a fill timesheet form. The table displays details for each logged entry, including project, date, category, task, hours worked, and status. Success and alert messages are displayed as appropriate. Pagination is available for viewing more records.\n\nScreen: Timesheets (https://ess.breezingminds.com/timesheet)",
+  "createdAt": "2026-12-07T18:46:27.684Z"
+}

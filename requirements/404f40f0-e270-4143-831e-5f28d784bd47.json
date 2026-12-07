@@ -1,0 +1,6 @@
+{
+  "id": "404f40f0-e270-4143-831e-5f28d784bd47",
+  "title": "View escalation contacts for departments",
+  "content": "The user can view department-wise escalation contacts for Admin, Finance, HR, IT, and TA, each shown in a table with Level, Contact Name, Role, Email ID, Contact Number, and TAT (turn-around time). The information is for reference only as no add or edit controls are present. Alerts or success messages may be shown at the top, dismissible via '×' buttons.\n\nScreen: Escalation Matrix (https://ess.breezingminds.com/employee-escalation-matrix)",
+  "createdAt": "2026-12-07T18:49:55.566Z"
+}

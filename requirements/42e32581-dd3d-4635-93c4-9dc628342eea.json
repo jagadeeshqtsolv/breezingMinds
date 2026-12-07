@@ -1,0 +1,6 @@
+{
+  "id": "42e32581-dd3d-4635-93c4-9dc628342eea",
+  "title": "Download Payroll Documents",
+  "content": "The user can search for and download payroll-related documents such as salary slips and Form 16. Filtering is possible by Document Type, Financial Year, and Month. The results table shows available documents matching the filter, displaying type, period, filename, and upload date, with pagination controls. Documents can be downloaded by clicking on the file name links. Success alerts may be shown at the top of the page.\n\nScreen: Download Documents (https://ess.breezingminds.com/payroll)",
+  "createdAt": "2026-12-07T18:46:48.213Z"
+}

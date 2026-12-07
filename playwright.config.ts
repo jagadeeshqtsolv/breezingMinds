@@ -34,11 +34,13 @@ function browserDevice(b: "chromium" | "firefox" | "webkit") {
 
 export default defineConfig({
   testDir: "./tests",
+  globalSetup:   "./support/login-setup.ts",
   timeout:       Number(env.timeout       ?? 30000),
   retries:       Number(env.retries        ?? 0),
   fullyParallel: Boolean(env.fullyParallel ?? false),
   workers:       Number(env.workers        ?? 1),
   use: {
+    storageState:  ".auth/login-jagadeesh.json",
     baseURL:       String(env.baseURL       ?? "https://example.com"),
     headless:      env.headless !== false,
     trace:         (String(env.trace        ?? "retain-on-failure")) as "off" | "on" | "retain-on-failure" | "on-all-retries",

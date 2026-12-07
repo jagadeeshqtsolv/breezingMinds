@@ -1,0 +1,40 @@
+{
+  "id": "a92d0b3b-736c-49eb-8990-2a045db5e83a",
+  "testPlanId": "6f8efc49-6429-44ef-84b4-b902c91f952b",
+  "requirementId": "f72a94c4-fea2-459c-a338-708fb7224938",
+  "suiteName": "Company Policies - Browse and Pagination",
+  "case": {
+    "id": "a92d0b3b-736c-49eb-8990-2a045db5e83a",
+    "title": "EDGE: First page Previous control no-op — rows stay visible after click",
+    "priority": "P2",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "fp1",
+        "action": "openUrl",
+        "targetDescription": "Open first page explicitly",
+        "value": "https://ess.breezingminds.com/company/policy?page=1"
+      },
+      {
+        "id": "fp2",
+        "action": "tap",
+        "targetDescription": "Click Previous on first page",
+        "screenName": "CompanyPoliciesPage",
+        "pageObjectMethod": "clickPrevious"
+      },
+      {
+        "id": "fp3",
+        "action": "assertCountGreaterThan",
+        "targetDescription": "Rows remain visible after clicking Previous at first page",
+        "locatorHint": "table tbody tr"
+      }
+    ],
+    "tags": [
+      "@edgecase",
+      "@regression"
+    ]
+  }
+}

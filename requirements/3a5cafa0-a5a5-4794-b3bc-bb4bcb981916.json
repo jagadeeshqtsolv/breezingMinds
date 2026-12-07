@@ -1,0 +1,6 @@
+{
+  "id": "3a5cafa0-a5a5-4794-b3bc-bb4bcb981916",
+  "title": "View team attendance records",
+  "content": "This screen allows the user to view and filter attendance records for team members by selecting an employee and month. The user can see daily attendance statuses, clock-in and clock-out times, total hours, and leave/absence statuses for each team member. Filtering and reset options are available. A legend explains the status codes, and the current table shows all listed team members and their attendance breakdown.\n\nScreen: Team Attendance (https://ess.breezingminds.com/my-team-attendance)",
+  "createdAt": "2026-12-07T18:48:05.541Z"
+}

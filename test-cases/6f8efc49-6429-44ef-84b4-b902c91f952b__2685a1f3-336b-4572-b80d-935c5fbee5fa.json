@@ -1,0 +1,39 @@
+{
+  "id": "2685a1f3-336b-4572-b80d-935c5fbee5fa",
+  "testPlanId": "6f8efc49-6429-44ef-84b4-b902c91f952b",
+  "requirementId": "f72a94c4-fea2-459c-a338-708fb7224938",
+  "suiteName": "Company Policies - Browse and Pagination",
+  "case": {
+    "id": "2685a1f3-336b-4572-b80d-935c5fbee5fa",
+    "title": "Verify first row displays all 5 informational fields (type, title, description, date created, last updated)",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "r1",
+        "action": "openUrl",
+        "targetDescription": "Navigate to Company Policies page",
+        "value": "https://ess.breezingminds.com/company/policy"
+      },
+      {
+        "id": "r2",
+        "action": "assertCountGreaterThan",
+        "targetDescription": "Ensure at least one row exists",
+        "locatorHint": "table tbody tr"
+      },
+      {
+        "id": "r3",
+        "action": "assertCount",
+        "targetDescription": "First row has exactly 5 cells (the required fields)",
+        "locatorHint": "table tbody tr:first-child td"
+      }
+    ],
+    "tags": [
+      "@functional",
+      "@regression"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "id": "3a750205-dad6-4a2e-9fef-d67ed6f4b555",
+  "title": "View and filter timesheet unlock requests",
+  "content": "The user can see a list of their timesheet unlock requests, including project, reason, dates, approver, request date, status, and comments. The user can filter the list by project, date range, and status, and search or reset the filters using the buttons. The 'Request To Unlock' button allows creating a new unlock request. Results are shown in a table with descriptive columns, and feedback is provided via alerts.\n\nScreen: Timesheet Unlock Requests (https://ess.breezingminds.com/timesheet-unlock-requests)",
+  "createdAt": "2026-12-07T18:46:39.444Z"
+}

@@ -1,0 +1,6 @@
+{
+  "id": "c15d5a2f-a81d-4f69-bbff-786d4a2c8d64",
+  "title": "Approve or reject timesheet unlock requests",
+  "content": "This screen enables authorized users to review employee timesheet unlock requests. Users can filter requests by project, employee, date range, and status. Each request entry displays detailed information, including reason, dates, approver, and status. Authorized users may select requests to either perform bulk unlock or reject actions by using the provided buttons. Success or alert messages appear after actions are taken. Success is completing the desired bulk action and seeing requests updated accordingly.\n\nScreen: Timesheet Unlock Approvals (https://ess.breezingminds.com/team/timesheet/unlock-requests)",
+  "createdAt": "2026-12-07T18:48:12.997Z"
+}
