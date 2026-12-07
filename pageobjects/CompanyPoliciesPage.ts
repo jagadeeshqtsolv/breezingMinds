@@ -70,7 +70,7 @@ export class CompanyPoliciesPage {
     companyPolicies: { strategy: 'text' as const, value: 'Company Policies', actionKind: 'generic' as const },
     close: { strategy: 'role' as const, value: '×', role: 'button', actionKind: 'button' as const },
     closeButton: { strategy: 'role' as const, value: '×', role: 'button', actionKind: 'button' as const },
-    previous: { strategy: 'role' as const, value: '« Previous', role: 'option', actionKind: 'generic' as const },
+    previous: { strategy: 'label' as const, value: '« Previous', actionKind: 'generic' as const },
     next: { strategy: 'role' as const, value: 'Next »', role: 'button', actionKind: 'button' as const },
     breezingMinds: { strategy: 'role' as const, value: 'ESS', role: 'link', actionKind: 'link' as const },
   } as const;
