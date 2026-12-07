@@ -67,7 +67,7 @@ export class CompanyPoliciesPage {
     myProfile: { strategy: 'title' as const, value: 'My Profile', role: 'link', actionKind: 'link' as const },
     home: { strategy: 'role' as const, value: 'Home', role: 'link', actionKind: 'link' as const },
     workPlaceOption: { strategy: 'role' as const, value: 'Work Place', role: 'option', actionKind: 'generic' as const },
-    companyPolicies: { strategy: 'role' as const, value: 'Company Policies', role: 'option', actionKind: 'generic' as const },
+    companyPolicies: { strategy: 'text' as const, value: 'Company Policies', actionKind: 'generic' as const },
     close: { strategy: 'role' as const, value: '×', role: 'button', actionKind: 'button' as const },
     closeButton: { strategy: 'role' as const, value: '×', role: 'button', actionKind: 'button' as const },
     previous: { strategy: 'role' as const, value: '« Previous', role: 'option', actionKind: 'generic' as const },
@@ -351,8 +351,6 @@ export class CompanyPoliciesPage {
     await this.clickLogout();
   }
 
-  // ── #content table ──────────────────────────────────────────────
-
   /** Text of any cell. row is 0-based; col is column name or 0-based index. */
   async getTable1TableText(row: number, col: number | string): Promise<string> {
     return this.table1.getText(row, col);
@@ -443,7 +441,6 @@ export class CompanyPoliciesPage {
   getTable1TableInRow(row: number, selector: string): Locator {
     return this.table1.getInRow(row, selector);
   }
-
 
   async doubleClickEmployeeSelfService(): Promise<void> {
     await doubleClickWhenVisible(webLocator(this.page, CompanyPoliciesPage.L.employeeSelfService));
@@ -1992,5 +1989,4 @@ export class CompanyPoliciesPage {
   async scrollBreezingMindsIntoView(): Promise<void> {
     await scrollIntoViewWhenVisible(webLocator(this.page, CompanyPoliciesPage.L.breezingMinds));
   }
-
 }

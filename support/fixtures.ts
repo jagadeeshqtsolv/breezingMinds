@@ -5,6 +5,7 @@ import { AnnouncementPage } from "../pageobjects/AnnouncementPage";
 import { ApplyLeavePage } from "../pageobjects/ApplyLeavePage";
 import { AttendancePage } from "../pageobjects/AttendancePage";
 import { ClaimRequestsPage } from "../pageobjects/ClaimRequestsPage";
+import { CommonPage } from "../pageobjects/CommonPage";
 import { CompanyPoliciesPage } from "../pageobjects/CompanyPoliciesPage";
 import { DashboardDashboardPage } from "../pageobjects/DashboardDashboardPage";
 import { DashboardPage } from "../pageobjects/DashboardPage";
@@ -37,6 +38,7 @@ type AppFixtures = {
   applyLeavePage: ApplyLeavePage;
   attendancePage: AttendancePage;
   claimRequestsPage: ClaimRequestsPage;
+  commonPage: CommonPage;
   companyPoliciesPage: CompanyPoliciesPage;
   dashboardDashboardPage: DashboardDashboardPage;
   dashboardPage: DashboardPage;
@@ -81,6 +83,9 @@ export const test = base.extend<AppFixtures>({
   },
   claimRequestsPage: async ({ page }, use) => {
     await use(new ClaimRequestsPage(page));
+  },
+  commonPage: async ({ page }, use) => {
+    await use(new CommonPage(page));
   },
   companyPoliciesPage: async ({ page }, use) => {
     await use(new CompanyPoliciesPage(page));
