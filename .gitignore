@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Playwright output
+test-results/
+playwright-report/
+logs/*.json
+logs/*.html
+logs/*.zip
+# Archived per-run HTML reports (logs/reports/{runId}/) — a server-side cache for this
+# platform's own report viewer, not source — can be dozens of files per run (index.html,
+# per-test data JSON, trace .zip, screenshots), none of which belong in the repo.
+logs/reports/
+
+# Cloud execution — contain credentials, never commit
+execution/.env.execution
+execution/.env.database
+browserstack.yml
+
+# App login — the key that decrypts support/login.secrets.json, and the sessions it saves
+# (every run, local or CI, creates its own; uploaded .auth files are still committable)
+execution/.env.login
+.auth/login-*
+logs/login-failed-*.png
+
+# Recorder artifacts
+.dom-captures/
+.git-users/
